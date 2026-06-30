@@ -1,0 +1,23 @@
+using System;
+using System.IO;
+
+public class Logger
+{
+    // Единственный экземпляр (создаётся сразу)
+    private static Logger _instance = new Logger();
+    private string _file = "log.txt";
+
+    // Закрытый конструктор — нельзя создать новый
+    private Logger() { }
+
+    // Точка доступа
+    public static Logger Instance => _instance;
+
+    // Метод записи
+    public void Log(string message)
+    {
+        string line = DateTime.Now + " - " + message;
+        Console.WriteLine(line);
+        File.AppendAllText(_file, line + Environment.NewLine);
+    }
+}
